@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project: Simple Calculator - Mallikharjuna Reddy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F7F4F3;
+            color: #1A1A1A;
+        }
+        .nav-link {
+            transition: color 0.3s, border-bottom-color 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #D27D2D;
+            border-bottom-color: #D27D2D;
+        }
+        .mock-console {
+            background-color: #2d3748;
+            color: #f7fafc;
+            font-family: 'Fira Code', monospace;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .mock-console .prompt {
+            color: #68d391; /* Green for prompt */
+        }
+        .mock-console .user-input {
+            color: #a0aec0; /* Lighter gray for user input */
+        }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-[#D27D2D]">Mallikharjuna Reddy</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html#about" class="nav-link">About</a>
+                <a href="index.html#skills" class="nav-link">Skills</a>
+                <a href="index.html#projects" class="nav-link">Projects</a>
+                <a href="index.html#education" class="nav-link">Education</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-700 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden">
+             <a href="index.html#about" class="block py-2 px-4 text-sm hover:bg-gray-200">About</a>
+            <a href="index.html#skills" class="block py-2 px-4 text-sm hover:bg-gray-200">Skills</a>
+            <a href="index.html#projects" class="block py-2 px-4 text-sm hover:bg-gray-200">Projects</a>
+            <a href="index.html#education" class="block py-2 px-4 text-sm hover:bg-gray-200">Education</a>
+            <a href="contact.html" class="block py-2 px-4 text-sm hover:bg-gray-200">Contact</a>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-6 py-12">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl font-bold text-center mb-4">Project: Simple Calculator</h1>
+            <p class="text-center text-gray-600 mb-12">A console-based calculator built with C.</p>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-2xl font-bold mb-4">About the Project</h2>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        This project is a straightforward, command-line calculator created using the C programming language. It's designed to perform basic arithmetic operations: addition, subtraction, multiplication, and division.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        The primary goal was to practice fundamental C programming concepts, including handling user input, implementing control flow with `switch` statements, and creating simple functions. It's a foundational project that demonstrates a solid understanding of core programming logic.
+                    </p>
+                    <div class="mt-8">
+                        <a href="https://github.com/Malli2006/c-calculator-source" target="_blank" class="inline-block bg-[#D27D2D] text-white font-bold py-3 px-6 rounded-lg hover:bg-[#B96D22] transition-colors">
+                            View Source Code on GitHub
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold mb-4 text-center md:text-left">Application Output</h2>
+                    <div class="mock-console">
+                        <pre><code><span class="prompt">$</span> ./calculator
+Enter operator (+, -, *, /): <span class="user-input">+</span>
+Enter two operands: <span class="user-input">10.5 5.5</span>
+10.5 + 5.5 = 16.0
+
+<span class="prompt">$</span> ./calculator
+Enter operator (+, -, *, /): <span class="user-input">*</span>
+Enter two operands: <span class="user-input">3 7</span>
+3.0 * 7.0 = 21.0
+
+<span class="prompt">$</span> █</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8 mt-auto">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2024 Mallikharjuna Reddy. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
